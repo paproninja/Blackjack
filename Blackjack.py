@@ -41,17 +41,19 @@ def calculate_total(entity): # The function calculates the total value of the pl
         else:
             total+=v
 
+    total_with_aces=total
     for i in range(aces): # For each ace, add 11 to the total if possible, else add 1
-        if total>10:
-            total+=1
+        if total_with_aces>10:
+            total_with_aces+=1
         else:
-            total+=11
+            total_with_aces+=11
 
-        if total>21: # If the total is greater than 21 (f.e. if you have a 10, and 2 aces, you first get 11 -> now you have 21, and the second ace adds 1 -> 22)...
-            total-=11 #It first subtracts the 11
-            total-=aces-1 # And the rest of the aces subtract 1 each
+        if total_with_aces>21: # If the total is greater than 21 (f.e. if you have a 10, and 2 aces, you first get 11 -> now you have 21, and the second ace adds 1 -> 22)...
+            total_with_aces=total
+            for i in range(aces):
+                total_with_aces+=1
 
-    entity["total"]=total
+    entity["total"]=total_with_aces
 
 
 def print_cards(player, dealer, turn="first"):
@@ -111,7 +113,7 @@ def main():
     print("--------------------------------------------------------------")
     print("--------------------------------------------------------------\n")
 
-    deck = list(cards.keys()) * 3
+    deck = list(cards.keys())
 
     while money > 0:
         player = create_entity()
