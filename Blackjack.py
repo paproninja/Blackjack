@@ -106,6 +106,8 @@ def main():
         try:
             money = int(input("\033[1;4mHow much money do you want to start with?\033[0m\n"))
             break
+        except KeyboardInterrupt:
+            exit()
         except:
             print("Please enter an integer")
 
@@ -121,9 +123,9 @@ def main():
 
         print("\033[1;4mROUND STARTS:          You have $" + str(money) + "          " + str(len(deck)) + " cards left\033[m\n")
 
-        bet = (int(input("How much money do you want to bet?\n")))  # Betting amount
+        bet = int(input("How much money do you want to bet?\n"))  # Betting amount
         while bet > money:
-            bet = (input("Not enough money. How much money do you want to bet?\n"))
+            bet = int(input("Not enough money. How much money do you want to bet?\n"))
 
         money -= bet # Take the bet from the player's money
 
